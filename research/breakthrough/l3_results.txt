@@ -1,0 +1,33 @@
+# Route L step 3 — main run (instance 63659224, stopped externally at u~460): monitoring evals, 256 fixed A20 seeds (ironclad-v1 21.4%)
+u=50 23.8% | u=100 23.8% | u=150 19.1% | u=200 19.1% | u=250 21.1% | u=300 20.7% | u=350 17.2% | u=400 19.9% | u=450 17.6%
+# l3b rerun (instance 63693958): 100 updates, gate on its final checkpoint
+L3BWRAP start 2026-12-02T12:46:01Z gpu=NVIDIA GeForce RTX 4090 cpus=24
+E5RESULT {"exp":"env","gpu":"NVIDIA GeForce RTX 4090, 24564 MiB, 595.91.07","nproc":24,"mem_gb":46,"python":"Python 3.12.16","torch":"2.5.1+cu124","cuda_ok":true,"rustc":"rustc 1.100.1 (20ddd0171 2026-11-25)","node":"v20.18.1","commit":"420d17b19ec3dd112f3228c1d0770f78b9914bd5","setup_s":18}
+E5RESULT {"exp":"phase","phase":"setup","rc":0,"seconds":18}
+E5RESULT {"exp":"phase","phase":"build","rc":0,"seconds":11}
+E5RESULT {"exp": "E5a-py-convert", "build_encoding": 3, "build_run_int_len": 1105, "build_run_float_len": 2508, "file_encoding": "1", "missing": [], "unexpected": [], "ok": true}
+E5RESULT {"exp":"phase","phase":"e5a_py","rc":0,"seconds":12}
+E5RESULT {"exp":"phase","phase":"pack","rc":0,"seconds":0}
+L3 TRAIN BEGIN 12:47:13
+L3 TRAIN u=25 steps=6553600 sps=10245 floor=36.034 A3=0.466 win=0.196
+L3 TRAIN u=50 steps=13107200 sps=10049.3 floor=36.356 A3=0.474 win=0.19
+L3 TRAIN u=75 steps=19660800 sps=10085 floor=36.858 A3=0.508 win=0.174
+L3 TRAIN u=100 steps=26214400 sps=9998.71 floor=37.458 A3=0.514 win=0.176
+L3 EVAL u=100 steps=26214400 runs=256 floor=38.5156 A3=0.570312 win=0.199219
+L3 TRAIN END rc=0 13:31:14
+L3 SELECTED checkpoint python/runs/l3-act3/update_100.pt (best monitoring eval)
+L3 EV BEGIN dev_finetuned 13:31:14
+L3 EV END dev_finetuned rc=0 13:31:40
+L3 RESULT dev_finetuned: runs A20 greedy: won 22.2% of 1024 (the Heart 0.0%), floor 38.4, reached A2 86% A3 55% A4 0%, potions a run: hallway 0.85 elite 2.34 boss 2.29 (26 s)
+L3 EV BEGIN dev_baseline 13:31:40
+L3 EV END dev_baseline rc=0 13:32:01
+L3 RESULT dev_baseline: runs A20 greedy: won 16.3% of 1024 (the Heart 0.0%), floor 35.9, reached A2 83% A3 46% A4 0%, potions a run: hallway 0.52 elite 1.87 boss 2.13 (21 s)
+L3 DEV GATE finetuned=22.2 baseline=16.3 go=1
+L3 EV BEGIN claim_finetuned 13:32:01
+L3 EV END claim_finetuned rc=0 13:32:36
+L3 RESULT claim_finetuned: runs A20 greedy: won 20.8% of 2048 (the Heart 0.0%), floor 37.8, reached A2 86% A3 52% A4 0%, potions a run: hallway 0.89 elite 2.30 boss 2.21 (33 s)
+L3 EV BEGIN claim_baseline 13:32:36
+L3 EV END claim_baseline rc=0 13:33:08
+L3 RESULT claim_baseline: runs A20 greedy: won 20.1% of 2048 (the Heart 0.0%), floor 35.9, reached A2 81% A3 47% A4 0%, potions a run: hallway 0.51 elite 1.86 boss 2.16 (32 s)
+L3 CLAIM finetuned=20.8 baseline=20.1 (C1 if finetuned > 22)
+L3BWRAP summary end 2026-12-02T13:33:08Z
