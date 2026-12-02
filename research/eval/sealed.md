@@ -10,3 +10,5 @@ No development, selection, calibration or debugging run may use any seed in thes
 | SPARE | fs1448700n2000 (1448700 .. 1450699) | replacement if a set is spoilt (owner decides) |
 
 Read log (append one line per read: date, set, candidate, result):
+
+- **L3-C1** (spire-engine, added 2026-12-02): 2,048 A20 runs, `search_eval.py --seed-offset 700000 --runs 2048` (seeds 1,000,000–1,002,047). Read once, only by `research/tools/l3_wrapper.sh` and only if its dev gate passes, for the C1 claim on the leader's engine.
